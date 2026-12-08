@@ -6,12 +6,22 @@ const connectDB = require("./config/db");
 connectDB();
 const app = express();
 app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
 });
 
-app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/auth', require('./routes/authroutes.js'));
+
+app.use("/api/products", require("./routes/productRoutes.js"));
+
+app.use("/api/orders", require("./routes/orderRoutes.js")); 
+
+app.use('/api/payment', require('./routes/paymentRoutes.js'));
+
+app.use('/api/analytics', require('./routes/analyticsRoutes.js'));
 
 const PORT = process.env.PORT ;
 app.listen(PORT, () => {
